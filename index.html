@@ -32,14 +32,15 @@
 
     /* TOPIC TILES (same tiles, now with counts + active state) */
     .hero{padding:26px 16px}
-    .category-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}
+    .category-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
     .cat{background:var(--card); padding:18px; border-radius:8px; box-shadow:0 8px 24px rgba(11,34,20,0.03); display:flex; flex-direction:column; gap:8px; align-items:flex-start; text-align:left; border:2px solid transparent; text-decoration:none; color:inherit}
     .cat:hover{border-color:rgba(24,58,29,0.15)}
     .cat[aria-current]{border-color:var(--dark)}
     .cat strong{color:var(--dark); font-size:16px}
     .cat span{color:var(--muted); font-size:13px}
     .cat .count{font-weight:600; color:var(--dark); font-size:12px; background:var(--cream); padding:2px 8px; border-radius:6px}
-    .coming{margin:14px 0 0; color:var(--muted); font-size:14px}
+    .cat.soon{background:rgba(255,255,255,.55); box-shadow:none}
+    .cat.soon:hover{border-color:transparent}
 
     /* LAYOUT */
     main{max-width:var(--maxw); margin:0 auto; padding:8px 16px}
@@ -81,6 +82,11 @@
     .article-body{line-height:1.7; color:#163021; font-size:16px}
     .article-body h2, .article-body h3{color:var(--dark); margin:1.6em 0 .4em}
     .article-body li{margin:.3em 0}
+    .article-body a{color:var(--dark); font-weight:600; overflow-wrap:anywhere}
+    .field{padding:14px 0; border-bottom:1px solid rgba(11,34,20,0.1)}
+    .field h4{margin:0 0 4px; font-size:18px; color:var(--dark)}
+    .field p{margin:0 0 4px}
+    .field .more, .refs{font-size:14px}
     .pager{display:flex; justify-content:space-between; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid rgba(11,34,20,0.08)}
     .pager a{color:var(--dark); font-weight:600; text-decoration:none; max-width:48%}
     .pager a:hover{text-decoration:underline}
@@ -159,10 +165,9 @@
     </div>
   </header>
 
-  <!-- TOPIC TILES: a topic appears once it has a published note -->
+  <!-- TOPIC TILES: the five main topics -->
   <section class="container hero" id="topics" aria-label="Topics">
     <div class="category-grid" id="categoryGrid"></div>
-    <p class="coming" id="comingNext" hidden></p>
   </section>
 
   <main>
@@ -243,42 +248,23 @@
 })();
     // ================= EDITABLE CONTENT =================
 
-    // A topic (and each sub-section) appears on the site as soon as it has a
-    // published note. Until then it is only named in the "Coming next" line.
+    // The five topics at the top of the site, in this order. A topic says
+    // "Coming soon" until it has a published note, then becomes clickable.
+    // Sub-sections are optional and appear once they have a note.
     // Give a note `category:'<topic slug>'` and `subtopic:'<sub-section slug>'`.
     const categories = [
-      {slug:'foundations', title:'Foundations', desc:'What psychology is, where it came from, and its fields.',
+      {slug:'psychology', title:'Psychology', desc:'Core concepts, history and methods.',
         subtopics:[
           {slug:'core',     title:'Core Concepts',         desc:'What psychology is and its basic ideas.'},
-          {slug:'branches', title:'Branches & Fields',     desc:'Clinical, cognitive, social, developmental and more.'},
+          {slug:'branches', title:'Subfields',             desc:'The many areas psychologists specialize in, with links to learn more.'},
           {slug:'history',  title:'History of Psychology', desc:'How psychology developed, from philosophy to science.'},
-          {slug:'ethics',   title:'Ethics',                desc:'How people are protected in research and practice.'},
+          {slug:'methods',  title:'Research Methods',      desc:'How psychologists study behavior and mind.'},
           {slug:'facts',    title:'Interesting Facts',     desc:'Surprising findings and memorable bits for revision.'}
         ]},
-      {slug:'methods', title:'Research Methods & Statistics', desc:'How psychologists study behavior and mind.',
-        subtopics:[
-          {slug:'designs',    title:'Study Designs', desc:'Experiments, correlations, surveys and case studies.'},
-          {slug:'statistics', title:'Statistics',    desc:'Averages, significance, effect sizes and common tests.'}
-        ]},
-      {slug:'brain', title:'Brain & Behavior', desc:'Neurons, brain regions, sleep and the senses.'},
-      {slug:'learning', title:'Learning & Cognition', desc:'Conditioning, memory, attention and language.',
-        subtopics:[
-          {slug:'conditioning', title:'Learning',             desc:'Classical and operant conditioning, and learning by observing.'},
-          {slug:'memory',       title:'Memory',               desc:'How we store, keep and lose information.'},
-          {slug:'thinking',     title:'Thinking & Language',  desc:'Attention, problem-solving and language.'}
-        ]},
-      {slug:'development', title:'Development', desc:'How people change across the lifespan.'},
-      {slug:'social', title:'Personality & Social', desc:'Traits, groups, attitudes and prejudice.',
-        subtopics:[
-          {slug:'personality', title:'Personality',       desc:'Trait theories and other views of personality.'},
-          {slug:'groups',      title:'Social Psychology', desc:'Conformity, attitudes, prejudice and helping.'}
-        ]},
-      {slug:'disorders', title:'Disorders & Treatment', desc:'Mental health conditions, assessment and therapies.',
-        subtopics:[
-          {slug:'conditions', title:'Disorders',  desc:'Clear overviews, in our own words, based on the DSM-5-TR.'},
-          {slug:'assessment', title:'Assessment', desc:'Interviews, questionnaires and tests.'},
-          {slug:'therapies',  title:'Therapies',  desc:'How the main treatments work and what the evidence says.'}
-        ]}
+      {slug:'personality', title:'Personality', desc:'Profiles and trait theories.'},
+      {slug:'theories',    title:'Theories',    desc:'Classic and modern theories.'},
+      {slug:'dsm5',        title:'DSM-5',       desc:'Disorders and diagnostic criteria.'},
+      {slug:'neuro',       title:'Behavioral Neuroscience', desc:'Brain, nervous system and behavior.'}
     ];
 
     // `content` = the body of the note ONLY. Title, category and date are
@@ -289,7 +275,7 @@
       {
         id: 'psych_core',
         title: 'Psychology: Core Concepts & Summaries',
-        category: 'foundations',
+        category: 'psychology',
         subtopic: 'core',
         excerpt: 'What psychology is, what it studies, and what psychologists try to do.',
         date: '2026-12-26',
@@ -315,42 +301,300 @@
           </ol>
           <h3>Read Next</h3>
           <ul>
-            <li><a href="#/note/branches">Branches of Psychology</a></li>
+            <li><a href="#/note/branches">Subfields of Psychology</a></li>
             <li><a href="#/note/history_mind">How Psychology Learned to Study the Mind</a></li>
+          </ul>
+          <h3>Learn More on Other Sites</h3>
+          <ul>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Psychology" target="_blank" rel="noopener">Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/whatispsychology.html" target="_blank" rel="noopener">What Is Psychology?</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology" target="_blank" rel="noopener">Contemporary Psychology, in Psychology 2e</a>.</li>
           </ul>`
       },
       {
         id: 'branches',
-        title: 'Branches of Psychology',
-        category: 'foundations',
+        title: 'Subfields of Psychology',
+        category: 'psychology',
         subtopic: 'branches',
-        excerpt: 'Eight major fields of psychology and what each one studies.',
+        excerpt: '30 subfields of psychology explained simply, each with links to Wikipedia and another trusted source.',
         date: '2026-12-26',
         content: `
-          <h3>Major Branches</h3>
-          <ul>
-            <li><strong>Clinical Psychology:</strong> Assessment, diagnosis, and treatment of mental, emotional, and behavioral disorders.</li>
-            <li><strong>Counseling Psychology:</strong> Supports coping with everyday challenges and personal growth.</li>
-            <li><strong>Developmental Psychology:</strong> Studies psychological changes across the lifespan.</li>
-            <li><strong>Social Psychology:</strong> Examines influence of others on thoughts, feelings, and behavior.</li>
-            <li><strong>Cognitive Psychology:</strong> Investigates attention, memory, language, problem-solving, and decision-making.</li>
-            <li><strong>Biological Psychology:</strong> Studies brain structures, neurotransmitters, hormones, and genetics.</li>
-            <li><strong>Industrial-Organizational Psychology:</strong> Applies psychology to workplaces and organizational behavior.</li>
-            <li><strong>Health Psychology:</strong> Focuses on psychological and social factors affecting health.</li>
-          </ul>
-          <h3>How They Overlap</h3>
-          <p>Real questions often need more than one branch. To understand poor sleep in students, a biological psychologist might study hormones, a health psychologist might study daily habits, and a clinical psychologist might treat the anxiety that keeps someone awake.</p>
-          <h3>Test Yourself</h3>
+          <p>Psychology is a broad subject, so psychologists usually specialize. This guide introduces 30 subfields in five groups. The groups are only a study aid: many fields overlap, and different sources list them differently.</p>
+          <p>Under each one you will find an example question and links for reading further.</p>
+
+          <h2>Mind, Brain and Biology</h2>
+          <div class="field">
+            <h4>Cognitive psychology</h4>
+            <p>Studies how people take in, store and use information. Topics include attention, memory, language, problem-solving and reasoning.</p>
+            <p><em>Example question: Why do we forget a name seconds after hearing it?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Cognitive_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/cognitive.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Behavioral neuroscience</h4>
+            <p>Also called biological psychology. It looks at how the brain, nervous system, genes and body relate to behavior in humans and other animals.</p>
+            <p><em>Example question: What happens in the brain when we feel afraid?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Behavioral_neuroscience" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/biological-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Neuropsychology</h4>
+            <p>Links thinking and behavior to brain function, often by studying and helping people with brain injury or illness.</p>
+            <p><em>Example question: How does a stroke affect language?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Neuropsychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/ed/graduate/specialize/neuropsychology" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Comparative psychology</h4>
+            <p>Studies the behavior and mental lives of animals, and how species are alike or different.</p>
+            <p><em>Example question: Can crows plan ahead?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Comparative_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://plato.stanford.edu/entries/comparative-cognition/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy</a></p>
+          </div>
+          <div class="field">
+            <h4>Evolutionary psychology</h4>
+            <p>Asks whether some ways of thinking and acting developed because they helped our ancestors survive and reproduce.</p>
+            <p><em>Example question: Why are fears of snakes so common?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Evolutionary_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/evolutionary-theories-in-psychology" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Behavioral genetics</h4>
+            <p>Investigates how genes and environments both contribute to differences between people, for example through twin and adoption studies.</p>
+            <p><em>Example question: Why can twins raised together turn out differently?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Behavioural_genetics" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/the-nature-nurture-question" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <h2>People, Growth and Society</h2>
+          <div class="field">
+            <h4>Developmental psychology</h4>
+            <p>Studies how people grow, change and adapt from infancy to old age, including physical, cognitive, social and emotional change.</p>
+            <p><em>Example question: How do children learn that other people have different thoughts?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/developmental-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Personality psychology</h4>
+            <p>Examines what personality is, how it develops, and how and why people differ from one another.</p>
+            <p><em>Example question: Do shy children become shy adults?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Personality_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/personality-traits" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Social psychology</h4>
+            <p>Studies how our thoughts, feelings and actions are shaped by other people, even when they are only imagined.</p>
+            <p><em>Example question: Why do people go along with a group they disagree with?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Social_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/social-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Cultural psychology</h4>
+            <p>Explores how culture and mind shape each other.</p>
+            <p><em>Example question: Do people in different cultures see the self differently?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Cultural_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/culture" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Community psychology</h4>
+            <p>Focuses on communities as well as individuals, and works with people to improve quality of life.</p>
+            <p><em>Example question: How can a neighborhood reduce loneliness?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Community_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.scra27.org/" target="_blank" rel="noopener">Society for Community Research and Action</a></p>
+          </div>
+          <div class="field">
+            <h4>Political psychology</h4>
+            <p>Uses psychology to understand politics, and politics to understand psychology.</p>
+            <p><em>Example question: How do people decide whom to vote for?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Political_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://ispp.org/" target="_blank" rel="noopener">International Society of Political Psychology</a></p>
+          </div>
+          <h2>Mental Health and Well-being</h2>
+          <div class="field">
+            <h4>Clinical psychology</h4>
+            <p>Aims to understand, assess, prevent and relieve psychological distress. Assessment, diagnosis and psychotherapy are central to it.</p>
+            <p><em>Example question: Which therapy might help someone with panic attacks?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Clinical_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields/clinical" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Counseling psychology</h4>
+            <p>Helps people with everyday challenges, relationships, work and life changes.</p>
+            <p><em>Example question: How can someone cope with a difficult career change?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Counseling_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields/clinical/education-training.pdf" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Abnormal psychology</h4>
+            <p>Studies unusual patterns of thought, emotion and behavior that may be understood as mental disorders, and their possible causes.</p>
+            <p><em>Example question: When does ordinary worry become a disorder?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Abnormal_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/abnormal-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Health psychology</h4>
+            <p>Looks at how psychological, behavioral and cultural factors affect physical health and illness.</p>
+            <p><em>Example question: How does long-term stress affect the body?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Health_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/the-healthy-life" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Rehabilitation psychology</h4>
+            <p>Supports people with disabilities or chronic health conditions to be as independent and involved in life as possible.</p>
+            <p><em>Example question: What helps someone adjust after a spinal injury?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Rehabilitation_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields/rehabilitation/education-training" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Positive psychology</h4>
+            <p>Studies what contributes to well-being, such as positive emotions, good relationships and supportive institutions.</p>
+            <p><em>Example question: Does practicing gratitude make people happier?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Positive_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/positive-psychology" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <h2>Psychology at Work and in Daily Life</h2>
+          <div class="field">
+            <h4>Educational psychology</h4>
+            <p>Studies how people learn, including motivation, intelligence and ways to improve teaching and assessment.</p>
+            <p><em>Example question: Does testing yourself work better than rereading?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Educational_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>School psychology</h4>
+            <p>Applies psychology in schools to support children’s learning, behavior and mental health.</p>
+            <p><em>Example question: How can a school support a pupil who is falling behind?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/School_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.nasponline.org/about-school-psychology" target="_blank" rel="noopener">National Association of School Psychologists</a></p>
+          </div>
+          <div class="field">
+            <h4>Industrial and organizational psychology</h4>
+            <p>Studies people at work, aiming to improve both the effectiveness and the well-being of workers and organizations.</p>
+            <p><em>Example question: What makes a team work well together?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Industrial_and_organizational_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://openstax.org/books/psychology-2e/pages/13-1-what-is-industrial-and-organizational-psychology" target="_blank" rel="noopener">OpenStax</a></p>
+          </div>
+          <div class="field">
+            <h4>Forensic psychology</h4>
+            <p>Applies psychological knowledge to legal questions, such as competency assessments, eyewitness testimony and false confessions.</p>
+            <p><em>Example question: How reliable is an eyewitness?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Forensic_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/eyewitness-testimony-and-memory-biases" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Sport psychology</h4>
+            <p>Studies how the mind affects sport performance, and how sport and exercise affect well-being.</p>
+            <p><em>Example question: Why do some athletes struggle under pressure?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Sport_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields/handout.pdf" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Consumer psychology</h4>
+            <p>Looks at how emotions, attitudes and surroundings influence what people buy and use. Wikipedia covers it under “Consumer behaviour”.</p>
+            <p><em>Example question: Why does “only 2 left!” make us want something?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Consumer_behaviour" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/persuasion-so-easily-fooled" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Environmental psychology</h4>
+            <p>Explores how natural and built surroundings affect people, and how people affect their environment.</p>
+            <p><em>Example question: Do green spaces lift our mood?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Environmental_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apa.org/education-career/guide/subfields/environment/education-training" target="_blank" rel="noopener">American Psychological Association</a></p>
+          </div>
+          <div class="field">
+            <h4>Engineering psychology</h4>
+            <p>Applies knowledge of human abilities to design safer, easier-to-use technology. It is closely linked to human factors and ergonomics.</p>
+            <p><em>Example question: How should a car dashboard be laid out?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Engineering_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.hfes.org/" target="_blank" rel="noopener">Human Factors and Ergonomics Society</a></p>
+          </div>
+          <div class="field">
+            <h4>Media psychology</h4>
+            <p>Studies how people use, and are affected by, media and technology.</p>
+            <p><em>Example question: How does social media affect body image?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Media_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.apadivisions.org/division-46/about/what-is" target="_blank" rel="noopener">APA Division 46</a></p>
+          </div>
+          <h2>Research and Measurement</h2>
+          <div class="field">
+            <h4>Experimental psychology</h4>
+            <p>Uses experiments to study basic processes such as sensation, memory, learning, motivation and emotion.</p>
+            <p><em>Example question: Does background music affect concentration?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Experimental_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/experimental-method.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+          </div>
+          <div class="field">
+            <h4>Quantitative psychology</h4>
+            <p>Develops the research designs, statistics and mathematical models that psychologists rely on.</p>
+            <p><em>Example question: How many people does a study need?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Quantitative_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://nobaproject.com/modules/research-designs" target="_blank" rel="noopener">Noba</a></p>
+          </div>
+          <div class="field">
+            <h4>Psychometrics</h4>
+            <p>Deals with measuring things we cannot see directly, such as intelligence, personality or depression.</p>
+            <p><em>Example question: Does this questionnaire really measure anxiety?</em></p>
+            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Psychometrics" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.psychometricsociety.org/what-psychometrics" target="_blank" rel="noopener">Psychometric Society</a></p>
+          </div>
+
+          <h2>More Subfields to Explore</h2>
+          <p>Psychology has many other specialties. These links go to Wikipedia: <a href="https://en.wikipedia.org/wiki/Cyberpsychology" target="_blank" rel="noopener">Cyberpsychology</a>, <a href="https://en.wikipedia.org/wiki/Educational_neuroscience" target="_blank" rel="noopener">Educational neuroscience</a>, <a href="https://en.wikipedia.org/wiki/Legal_psychology" target="_blank" rel="noopener">Legal psychology</a>, <a href="https://en.wikipedia.org/wiki/Mathematical_psychology" target="_blank" rel="noopener">Mathematical psychology</a>, <a href="https://en.wikipedia.org/wiki/Military_psychology" target="_blank" rel="noopener">Military psychology</a>, <a href="https://en.wikipedia.org/wiki/Music_psychology" target="_blank" rel="noopener">Music psychology</a>, <a href="https://en.wikipedia.org/wiki/Occupational_health_psychology" target="_blank" rel="noopener">Occupational health psychology</a>, <a href="https://en.wikipedia.org/wiki/Psycholinguistics" target="_blank" rel="noopener">Psycholinguistics</a>, <a href="https://en.wikipedia.org/wiki/Psychology_of_religion" target="_blank" rel="noopener">Psychology of religion</a>, <a href="https://en.wikipedia.org/wiki/Traffic_psychology" target="_blank" rel="noopener">Traffic psychology</a>.</p>
+
+          <h2>How They Overlap</h2>
+          <p>Real questions often need more than one subfield. To understand poor sleep in students, a behavioral neuroscientist might study hormones, a health psychologist might study daily habits, and a clinical psychologist might treat the anxiety that keeps someone awake.</p>
+
+          <h2>Test Yourself</h2>
           <ol>
-            <li>Which branch would study how memory works?</li>
-            <li>Which branch would help a company improve teamwork?</li>
+            <li>Which subfield would study how memory works?</li>
+            <li>Which subfield would help a company improve teamwork?</li>
             <li>How do clinical and counseling psychology differ?</li>
+            <li>Which subfield asks whether a test really measures what it claims to?</li>
+          </ol>
+
+          <h2>References</h2>
+          <p>The descriptions above are written in our own words, based mainly on the Wikipedia introductions. The other sites are for further reading.</p>
+          <ol class="refs">
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Abnormal_psychology" target="_blank" rel="noopener">Abnormal psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Behavioral_neuroscience" target="_blank" rel="noopener">Behavioral neuroscience</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Behavioural_genetics" target="_blank" rel="noopener">Behavioural genetics</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Clinical_psychology" target="_blank" rel="noopener">Clinical psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Cognitive_psychology" target="_blank" rel="noopener">Cognitive psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Community_psychology" target="_blank" rel="noopener">Community psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Comparative_psychology" target="_blank" rel="noopener">Comparative psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Consumer_behaviour" target="_blank" rel="noopener">Consumer behaviour</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Counseling_psychology" target="_blank" rel="noopener">Counseling psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Cultural_psychology" target="_blank" rel="noopener">Cultural psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener">Developmental psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Educational_psychology" target="_blank" rel="noopener">Educational psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Engineering_psychology" target="_blank" rel="noopener">Engineering psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Environmental_psychology" target="_blank" rel="noopener">Environmental psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Evolutionary_psychology" target="_blank" rel="noopener">Evolutionary psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Experimental_psychology" target="_blank" rel="noopener">Experimental psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Forensic_psychology" target="_blank" rel="noopener">Forensic psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Health_psychology" target="_blank" rel="noopener">Health psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Industrial_and_organizational_psychology" target="_blank" rel="noopener">Industrial and organizational psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Media_psychology" target="_blank" rel="noopener">Media psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Neuropsychology" target="_blank" rel="noopener">Neuropsychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Outline_of_psychology" target="_blank" rel="noopener">Outline of psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Personality_psychology" target="_blank" rel="noopener">Personality psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Political_psychology" target="_blank" rel="noopener">Political psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Positive_psychology" target="_blank" rel="noopener">Positive psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Psychometrics" target="_blank" rel="noopener">Psychometrics</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Quantitative_psychology" target="_blank" rel="noopener">Quantitative psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Rehabilitation_psychology" target="_blank" rel="noopener">Rehabilitation psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/School_psychology" target="_blank" rel="noopener">School psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Social_psychology" target="_blank" rel="noopener">Social psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Sport_psychology" target="_blank" rel="noopener">Sport psychology</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Subfields_of_psychology" target="_blank" rel="noopener">Subfields of psychology</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields/environment/education-training" target="_blank" rel="noopener">A Career in Climate and Environmental Psychology</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/ed/graduate/specialize/neuropsychology" target="_blank" rel="noopener">Clinical Neuropsychology</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields/clinical" target="_blank" rel="noopener">Clinical Psychology</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields" target="_blank" rel="noopener">Psychology Subfields</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields/handout.pdf" target="_blank" rel="noopener">Psychology Subfields (PDF handout)</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields/clinical/education-training.pdf" target="_blank" rel="noopener">Pursuing a Career in Clinical or Counseling Psychology (PDF)</a>.</li>
+            <li>American Psychological Association. <a href="https://www.apa.org/education-career/guide/subfields/rehabilitation/education-training" target="_blank" rel="noopener">Pursuing a Career in Rehabilitation Psychology</a>.</li>
+            <li>APA Division 46. <a href="https://www.apadivisions.org/division-46/about/what-is" target="_blank" rel="noopener">What Is Media Psychology?</a>.</li>
+            <li>Human Factors and Ergonomics Society. <a href="https://www.hfes.org/" target="_blank" rel="noopener">Home page</a>.</li>
+            <li>International Society of Political Psychology. <a href="https://ispp.org/" target="_blank" rel="noopener">Home page</a>.</li>
+            <li>National Association of School Psychologists. <a href="https://www.nasponline.org/about-school-psychology" target="_blank" rel="noopener">About School Psychology</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/culture" target="_blank" rel="noopener">Culture</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/evolutionary-theories-in-psychology" target="_blank" rel="noopener">Evolutionary Theories in Psychology</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/eyewitness-testimony-and-memory-biases" target="_blank" rel="noopener">Eyewitness Testimony and Memory Biases</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/personality-traits" target="_blank" rel="noopener">Personality Traits</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/persuasion-so-easily-fooled" target="_blank" rel="noopener">Persuasion: So Easily Fooled</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/positive-psychology" target="_blank" rel="noopener">Positive Psychology</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/research-designs" target="_blank" rel="noopener">Research Designs</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/the-healthy-life" target="_blank" rel="noopener">The Healthy Life</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/the-nature-nurture-question" target="_blank" rel="noopener">The Nature-Nurture Question</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology" target="_blank" rel="noopener">Contemporary Psychology, in Psychology 2e</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/13-1-what-is-industrial-and-organizational-psychology" target="_blank" rel="noopener">What Is Industrial and Organizational Psychology?</a>.</li>
+            <li>Psychometric Society. <a href="https://www.psychometricsociety.org/what-psychometrics" target="_blank" rel="noopener">What Is Psychometrics?</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/biological-psychology.html" target="_blank" rel="noopener">Biological Approach in Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/branches-of-psychology.html" target="_blank" rel="noopener">Branches of Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/cognitive.html" target="_blank" rel="noopener">Cognitive Approach in Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/developmental-psychology.html" target="_blank" rel="noopener">Developmental Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/experimental-method.html" target="_blank" rel="noopener">Experimental Method in Psychology</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/social-psychology.html" target="_blank" rel="noopener">Social Psychology: Definition, Theories, Scope, &amp; Examples</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/abnormal-psychology.html" target="_blank" rel="noopener">What Is Abnormal Psychology?</a>.</li>
+            <li>Society for Community Research and Action. <a href="https://www.scra27.org/" target="_blank" rel="noopener">Home page</a>.</li>
+            <li>Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/comparative-cognition/" target="_blank" rel="noopener">Methods in Comparative Cognition</a>.</li>
           </ol>`
       },
       {
         id: 'history_mind',
         title: 'How Psychology Learned to Study the Mind',
-        category: 'foundations',
+        category: 'psychology',
         subtopic: 'history',
         img: 'brain.jpg',
         date: '2026-12-26',
@@ -461,30 +705,30 @@
       // ---- Templates: copy one, fill it in, then delete `draft:true` ----
       {
         id:'history_template', title:'History of Psychology: From Philosophy to Science',
-        category:'foundations', subtopic:'history', date:'2025-12-05', draft:true,
+        category:'psychology', subtopic:'history', date:'2025-12-05', draft:true,
         excerpt:'Timeline of how psychology emerged as a scientific discipline.',
         content:`<h3>Philosophical roots</h3><p>…</p><h3>Birth of scientific psychology</h3><p>…</p><h3>Major schools of thought</h3><ul><li>…</li></ul><h3>Timeline</h3><ul><li><strong>Year:</strong> event</li></ul><h3>Summary</h3><p>…</p>`
       },
       {
         id:'theorist_template', title:'Key Theorist: Name',
-        category:'foundations', date:'2025-12-05', draft:true,
+        category:'psychology', date:'2025-12-05', draft:true,
         excerpt:'Who they were, their main ideas, and why they matter.',
         content:`<h3>Who were they?</h3><p>Years, country, school of thought.</p><h3>Key ideas</h3><ul><li>…</li></ul><h3>Famous studies or works</h3><ul><li>…</li></ul><h3>Criticisms</h3><p>…</p><h3>Remember it</h3><p>One-line memory hook.</p>`
       },
       {
         id:'facts_template', title:'Interesting Facts About Psychology',
-        category:'foundations', subtopic:'facts', date:'2025-12-05', draft:true,
+        category:'psychology', subtopic:'facts', date:'2025-12-05', draft:true,
         excerpt:'Surprising, memorable facts, each with its source.',
         content:`<h3>Fact 1</h3><p>The fact, in one or two sentences. <em>Source: …</em></p><h3>Fact 2</h3><p>… <em>Source: …</em></p>`
       },
       {
-        id:'a1', title:'Theory Template: Explain it in simple terms', category:'learning',
+        id:'a1', title:'Theory Template: Explain it in simple terms', category:'theories',
         date:'2025-10-27', draft:true,
         excerpt:'Short, memorable summary designed for exam revision and quick recall.',
         content:`<div class="figure"><img src="images/figure1.jpg" alt="figure" /></div><h3>Quick summary</h3><p>Write a concise paragraph that students can memorize.</p><h3>Key points</h3><ul><li>Point 1</li><li>Point 2</li></ul><h3>Memory tips</h3><p>Mnemonics, analogies, and simple diagrams.</p>`
       },
       {
-        id:'a2', title:'Sample DSM-5 Article: Disorder overview template', category:'disorders', subtopic:'conditions',
+        id:'a2', title:'Sample DSM-5 Article: Disorder overview template', category:'dsm5',
         date:'2025-10-20', draft:true,
         excerpt:'Clinical features, diagnostic criteria, and brief management notes.',
         content:`<div class="figure"><img src="images/figure2.jpg" alt="figure" /></div><h3>What is it?</h3><p>Short definition and context.</p><h3>Criteria (short)</h3><ol><li>Criterion A</li><li>Criterion B</li></ol><h3>Clinical tips</h3><p>How to remember and apply.</p>`
@@ -603,22 +847,18 @@
 
     const SITE = 'Pratika Khatiwada — Psychology Notes & Teaching';
     // Old topic links keep working after the reorganisation.
-    const movedTopics = {psychology:'foundations', personality:'social', dsm5:'disorders', neuro:'brain'};
+    const movedTopics = {foundations:'psychology', methods:'psychology', social:'personality', learning:'theories', development:'theories', disorders:'dsm5', brain:'neuro'};
 
     let activeCat = null, activeSub = null, query = '', view = 'home', tocObserver;
 
     // ---- Home, topic and search lists ----
     function renderCategories(){
-      const tile = (href, title, desc, count, on) =>
-        `<a class="cat" href="${href}" ${on ? 'aria-current="true"' : ''}><strong>${esc(title)}</strong><span>${esc(desc)}</span><span class="count">${esc(count)}</span></a>`;
-      $('categoryGrid').innerHTML =
-        categories.filter(c => notesIn(c.slug).length).map(c =>
-          tile(`#/topic/${c.slug}`, c.title, c.desc, plural(notesIn(c.slug).length, 'note', 'notes'), activeCat === c.slug)).join('') +
-        tile('#/theorists', 'Theorists', 'The people behind the ideas, A–Z.', plural(people.length, 'entry', 'entries')) +
-        tile('#/tools', 'Study Tools', 'Quick revision for exams.', 'Glossary, flashcards, timeline');
-      const soon = categories.filter(c => !notesIn(c.slug).length).map(c => c.title);
-      $('comingNext').hidden = !soon.length;
-      $('comingNext').textContent = 'Coming next: ' + soon.join(' · ');
+      $('categoryGrid').innerHTML = categories.map(c => {
+        const n = notesIn(c.slug).length;
+        const inner = `<strong>${esc(c.title)}</strong><span>${esc(c.desc)}</span><span class="count">${n ? plural(n, 'note', 'notes') : 'Coming soon'}</span>`;
+        return n ? `<a class="cat" href="#/topic/${c.slug}" ${activeCat === c.slug ? 'aria-current="true"' : ''}>${inner}</a>`
+                 : `<div class="cat soon">${inner}</div>`;
+      }).join('');
     }
 
     function renderSubnav(){
