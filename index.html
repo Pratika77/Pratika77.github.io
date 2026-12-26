@@ -85,6 +85,9 @@
     .article-body a{color:var(--dark); font-weight:600; overflow-wrap:anywhere}
     .article-body details:not(.toc){margin:12px 0; padding:12px 16px; background:var(--cream); border-radius:8px}
     .article-body summary{font-weight:600; color:var(--dark); cursor:pointer}
+    .article-body table{width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; line-height:1.5}
+    .article-body th, .article-body td{text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid rgba(11,34,20,0.12)}
+    .article-body th{background:var(--cream); color:var(--dark)}
     .field{padding:14px 0; border-bottom:1px solid rgba(11,34,20,0.1)}
     .field h4{margin:0 0 4px; font-size:18px; color:var(--dark)}
     .field p{margin:0 0 4px}
@@ -138,6 +141,8 @@
     @media (max-width:560px){
       .topbar{flex-wrap:wrap} header nav{order:3; width:100%; gap:2px} header nav a{padding:8px 7px; font-size:15px} .search{flex:1} .search input{width:100%}
       .logo{width:44px; height:44px}
+      .article-page{padding:16px}
+      .article-body table{font-size:14px} .article-body th, .article-body td{padding:7px 5px}
     }
 
     .muted{color:var(--muted)}
@@ -366,7 +371,7 @@
             <h4>Developmental psychology</h4>
             <p>Studies how people grow, change and adapt from infancy to old age, including physical, cognitive, social and emotional change.</p>
             <p><em>Example question: How do children learn that other people have different thoughts?</em></p>
-            <p class="more">Read more: <a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/developmental-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
+            <p class="more">Read more: <a href="#/note/developmental">Our full note</a> · <a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.simplypsychology.org/developmental-psychology.html" target="_blank" rel="noopener">Simply Psychology</a></p>
           </div>
           <div class="field">
             <h4>Personality psychology</h4>
@@ -728,6 +733,152 @@
           </ul>`
       },
       {
+        id: 'developmental',
+        title: 'Developmental Psychology: How We Change Through Life',
+        category: 'psychology',
+        subtopic: 'branches',
+        excerpt: 'Piaget, Vygotsky, attachment, Erikson and the famous studies that show how people grow and change.',
+        date: '2026-12-26',
+        content: `
+          <h2>In Brief</h2>
+          <ul>
+            <li>Developmental psychology studies how and why people change across their whole lives.</li>
+            <li>It began with a focus on children but now includes adolescence, adulthood and aging.</li>
+            <li>Major theories include Piaget on thinking, Vygotsky on social learning, Bowlby and Ainsworth on attachment, and Erikson on the lifespan.</li>
+            <li>Its findings help parents, teachers and health professionals.</li>
+          </ul>
+
+          <h2>What Does It Study?</h2>
+          <p>Compare a newborn, a ten-year-old and a grandparent. Their bodies, thinking and relationships are very different. Developmental psychologists study three main kinds of change [<a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener" aria-label="Reference 1">1</a>]:</p>
+          <ul>
+            <li><strong>Physical:</strong> growth, movement, the brain and the senses.</li>
+            <li><strong>Cognitive:</strong> thinking, language, memory and problem-solving.</li>
+            <li><strong>Social and emotional:</strong> feelings, relationships, personality and identity.</li>
+          </ul>
+
+          <h2>The Big Questions</h2>
+          <ul>
+            <li><strong>Nature or nurture?</strong> How much comes from genes, and how much from experience? Most researchers now ask how the two work together [<a href="https://openstax.org/books/psychology-2e/pages/9-1-what-is-lifespan-development" target="_blank" rel="noopener" aria-label="Reference 2">2</a>, <a href="https://en.wikipedia.org/wiki/Nature_versus_nurture" target="_blank" rel="noopener" aria-label="Reference 15">15</a>].</li>
+            <li><strong>Smooth or in stages?</strong> Do we change gradually, or in clear steps [<a href="https://openstax.org/books/psychology-2e/pages/9-1-what-is-lifespan-development" target="_blank" rel="noopener" aria-label="Reference 2">2</a>]?</li>
+            <li><strong>One path or many?</strong> Do all children develop in the same way, or does culture change the path [<a href="https://openstax.org/books/psychology-2e/pages/9-1-what-is-lifespan-development" target="_blank" rel="noopener" aria-label="Reference 2">2</a>]?</li>
+          </ul>
+
+          <h2>Key Theories</h2>
+          <h3>Piaget: how thinking develops</h3>
+          <p>Jean Piaget argued that children do not simply know less than adults. They think in different ways. He described four stages [<a href="https://www.simplypsychology.org/piaget.html" target="_blank" rel="noopener" aria-label="Reference 3">3</a>]:</p>
+          <table>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Age (approx.)</th><th scope="col">What develops</th></tr></thead>
+            <tbody>
+              <tr><td>Sensorimotor</td><td>Birth to 2</td><td>Learning through senses and movement; object permanence</td></tr>
+              <tr><td>Preoperational</td><td>2 to 7</td><td>Language and pretend play; hard to see another’s viewpoint</td></tr>
+              <tr><td>Concrete operational</td><td>7 to 11</td><td>Logical thinking about real objects; conservation</td></tr>
+              <tr><td>Formal operational</td><td>12 and over</td><td>Abstract and “what if” thinking</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Object permanence</strong> means knowing that something still exists when you cannot see it [<a href="https://en.wikipedia.org/wiki/Object_permanence" target="_blank" rel="noopener" aria-label="Reference 4">4</a>]. <strong>Conservation</strong> means knowing that an amount stays the same when only its shape changes, such as water poured into a taller glass [<a href="https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories" target="_blank" rel="noopener" aria-label="Reference 8">8</a>].</p>
+
+          <h3>Vygotsky: learning with others</h3>
+          <p>Lev Vygotsky emphasized social interaction. His <strong>zone of proximal development</strong> is the range of things a learner can do with help but not yet alone. A child who cannot finish a puzzle may manage it when an adult gives hints [<a href="https://en.wikipedia.org/wiki/Zone_of_proximal_development" target="_blank" rel="noopener" aria-label="Reference 5">5</a>].</p>
+
+          <h3>Bowlby and Ainsworth: attachment</h3>
+          <p>John Bowlby proposed that babies need a close bond with at least one main caregiver. That person becomes a “secure base” from which to explore [<a href="https://en.wikipedia.org/wiki/Attachment_theory" target="_blank" rel="noopener" aria-label="Reference 6">6</a>]. Mary Ainsworth then studied how these bonds differ, as described under Famous Studies.</p>
+
+          <h3>Erikson: challenges across life</h3>
+          <p>Erik Erikson believed development continues into old age. At each of eight stages we face a social challenge [<a href="https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories" target="_blank" rel="noopener" aria-label="Reference 8">8</a>]. The questions are our own simple summaries.</p>
+          <table>
+            <thead><tr><th scope="col">Age (approx.)</th><th scope="col">Challenge</th><th scope="col">The question behind it</th></tr></thead>
+            <tbody>
+              <tr><td>0 to 1</td><td>Trust vs. mistrust</td><td>Can I rely on others?</td></tr>
+              <tr><td>1 to 3</td><td>Autonomy vs. shame and doubt</td><td>Can I do things myself?</td></tr>
+              <tr><td>3 to 6</td><td>Initiative vs. guilt</td><td>Is it OK to try my own ideas?</td></tr>
+              <tr><td>7 to 11</td><td>Industry vs. inferiority</td><td>Am I good at things?</td></tr>
+              <tr><td>12 to 18</td><td>Identity vs. confusion</td><td>Who am I?</td></tr>
+              <tr><td>19 to 29</td><td>Intimacy vs. isolation</td><td>Can I build close relationships?</td></tr>
+              <tr><td>30 to 64</td><td>Generativity vs. stagnation</td><td>Am I contributing something?</td></tr>
+              <tr><td>65 and over</td><td>Integrity vs. despair</td><td>Has my life been meaningful?</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Kohlberg: moral reasoning</h3>
+          <p>Lawrence Kohlberg asked people to explain what someone should do in a moral dilemma. He was interested in their reasons, not just their answers. He described three levels: pre-conventional, conventional and post-conventional [<a href="https://en.wikipedia.org/wiki/Lawrence_Kohlberg%27s_stages_of_moral_development" target="_blank" rel="noopener" aria-label="Reference 9">9</a>].</p>
+
+          <h3>Bronfenbrenner: the child’s world</h3>
+          <p>Urie Bronfenbrenner stressed that children develop within many connected settings, from family and school to the wider culture [<a href="https://en.wikipedia.org/wiki/Ecological_systems_theory" target="_blank" rel="noopener" aria-label="Reference 14">14</a>].</p>
+
+          <h2>Famous Studies</h2>
+          <div class="field"><h4>Harlow’s monkeys (1950s)</h4>
+            <p>Harry Harlow separated baby monkeys from their mothers and gave them two artificial ones: one of bare wire and one covered in soft cloth. The babies preferred the cloth mother, even when the wire one provided milk. This suggested that comfort matters for attachment, not only food [<a href="https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development" target="_blank" rel="noopener" aria-label="Reference 10">10</a>].</p>
+            <p><strong>Ethics:</strong> the experiments caused serious distress to the animals and remain controversial [<a href="https://en.wikipedia.org/wiki/Harry_Harlow" target="_blank" rel="noopener" aria-label="Reference 11">11</a>].</p></div>
+          <div class="field"><h4>The visual cliff (Gibson and Walk, 1960)</h4>
+            <p>Babies were placed on a strong surface that looked as if it had a sudden drop, covered by glass. Most crawling babies would not cross the “deep” side, which suggested that they could perceive depth [<a href="https://en.wikipedia.org/wiki/Visual_cliff" target="_blank" rel="noopener" aria-label="Reference 12">12</a>].</p></div>
+          <div class="field"><h4>The Strange Situation (Ainsworth, 1970s)</h4>
+            <p>Researchers watched how young children reacted when a caregiver left the room and came back. Ainsworth described secure, avoidant and resistant attachment. About 70% of the infants in her original studies were secure. A fourth pattern, disorganized, was added later [<a href="https://www.simplypsychology.org/mary-ainsworth.html" target="_blank" rel="noopener" aria-label="Reference 7">7</a>].</p></div>
+          <div class="field"><h4>The Sally–Anne test (1985)</h4>
+            <p>Sally puts a marble in her basket and leaves. Anne moves it to a box. Where will Sally look when she returns? To answer “the basket”, a child must understand that Sally believes something that is no longer true. This ability is part of <strong>theory of mind</strong> [<a href="https://en.wikipedia.org/wiki/Sally%E2%80%93Anne_test" target="_blank" rel="noopener" aria-label="Reference 13">13</a>].</p></div>
+
+          <h2>Development Across Life</h2>
+          <ul>
+            <li><strong>Infancy and childhood:</strong> rapid growth, first words, first attachments and learning through play.</li>
+            <li><strong>Adolescence:</strong> puberty and a search for identity. The frontal lobe, which helps with planning and self-control, is still developing into early adulthood [<a href="https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development" target="_blank" rel="noopener" aria-label="Reference 10">10</a>].</li>
+            <li><strong>Adulthood:</strong> work, close relationships and, for some, raising children.</li>
+            <li><strong>Later life:</strong> aging is not only decline. Knowledge built up over a lifetime tends to hold steady and may even improve [<a href="https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development" target="_blank" rel="noopener" aria-label="Reference 10">10</a>].</li>
+          </ul>
+
+          <h2>Strengths and Criticisms</h2>
+          <p><strong>Strengths:</strong> it shows how early experiences and later life connect, and it has practical uses in education, parenting and health care.</p>
+          <p><strong>Criticisms:</strong></p>
+          <ul>
+            <li>Piaget may have underestimated young children. Some succeed earlier when tasks are made clearer [<a href="https://www.simplypsychology.org/piaget.html" target="_blank" rel="noopener" aria-label="Reference 3">3</a>].</li>
+            <li>Stage theories can make development look tidier than it is. Ages are only a guide, and children vary.</li>
+            <li>Many classic studies used small or Western samples, so the findings may not fit every culture.</li>
+          </ul>
+
+          <h2>Test Yourself</h2>
+          <ol>
+            <li>What is object permanence?</li>
+            <li>Give your own example of the zone of proximal development.</li>
+            <li>What did Harlow’s study suggest about attachment?</li>
+            <li>Which challenge did Erikson link with the teenage years?</li>
+          </ol>
+          <details>
+            <summary>Show answers</summary>
+            <ol>
+              <li>Knowing that something still exists when you cannot see it.</li>
+              <li>Any task a learner can do with support but not yet alone, such as riding a bicycle while someone steadies it.</li>
+              <li>Comfort is important for attachment, not only food.</li>
+              <li>Identity vs. confusion.</li>
+            </ol>
+          </details>
+
+          <h2>References</h2>
+          <p>This note is written in our own words. Numbers in the text link to these sources.</p>
+          <ol class="refs">
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Developmental_psychology" target="_blank" rel="noopener">Developmental psychology</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/9-1-what-is-lifespan-development" target="_blank" rel="noopener">What Is Lifespan Development?</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/piaget.html" target="_blank" rel="noopener">Piaget’s Theory and Stages of Cognitive Development</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Object_permanence" target="_blank" rel="noopener">Object permanence</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Zone_of_proximal_development" target="_blank" rel="noopener">Zone of proximal development</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Attachment_theory" target="_blank" rel="noopener">Attachment theory</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/mary-ainsworth.html" target="_blank" rel="noopener">Mary Ainsworth: Strange Situation Experiment</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories" target="_blank" rel="noopener">Lifespan Theories</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Lawrence_Kohlberg%27s_stages_of_moral_development" target="_blank" rel="noopener">Lawrence Kohlberg’s stages of moral development</a>.</li>
+            <li>OpenStax. <a href="https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development" target="_blank" rel="noopener">Stages of Development</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Harry_Harlow" target="_blank" rel="noopener">Harry Harlow</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Visual_cliff" target="_blank" rel="noopener">Visual cliff</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Sally%E2%80%93Anne_test" target="_blank" rel="noopener">Sally–Anne test</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Ecological_systems_theory" target="_blank" rel="noopener">Ecological systems theory</a>.</li>
+            <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Nature_versus_nurture" target="_blank" rel="noopener">Nature versus nurture</a>.</li>
+          </ol>
+          <h3>Further reading</h3>
+          <ul class="refs">
+            <li>Noba. <a href="https://nobaproject.com/modules/cognitive-development-in-childhood" target="_blank" rel="noopener">Cognitive Development in Childhood</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/attachment-through-the-life-course" target="_blank" rel="noopener">Attachment Through the Life Course</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/adolescent-development" target="_blank" rel="noopener">Adolescent Development</a>.</li>
+            <li>Noba. <a href="https://nobaproject.com/modules/aging" target="_blank" rel="noopener">Aging</a>.</li>
+            <li>Simply Psychology. <a href="https://www.simplypsychology.org/vygotsky.html" target="_blank" rel="noopener">Vygotsky’s Sociocultural Theory of Cognitive Development</a>.</li>
+          </ul>`
+      },
+      {
         id: 'history_mind',
         title: 'How Psychology Learned to Study the Mind',
         category: 'psychology',
@@ -888,7 +1039,7 @@
       ['Hermann von Helmholtz', '1821–1894', 'Early science', 'Measured the speed of nerve signals and studied sight and hearing.', 2],
       ['Francis Galton', '1822–1911', 'Early science', 'Studied individual differences, but also coined “eugenics” and promoted its harmful ideas.', 2],
       ['Wilhelm Wundt', '1832–1920', 'Early science', 'Established a psychology laboratory in Leipzig in 1879.', 2],
-      ['G. Stanley Hall', '1846–1924', 'Early science', 'Founded the American Psychological Association with colleagues in 1892.', 2],
+      ['G. Stanley Hall', '1844–1924', 'Early science', 'Founded the American Psychological Association with colleagues in 1892.', 2],
       ['William James', '1842–1910', 'Structuralism & functionalism', 'Wrote The Principles of Psychology and described awareness as a stream.', 2],
       ['Edward Titchener', '1867–1927', 'Structuralism & functionalism', 'Developed structuralism, describing the basic parts of conscious experience.', 3],
       ['John Dewey', '1859–1952', 'Structuralism & functionalism', 'Helped develop functionalism and brought psychology into education.', 3],
