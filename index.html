@@ -9,16 +9,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
+  <script>
+    // Use the visitor's saved light/dark choice, or their device setting.
+    let theme; try { theme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <style>
-    :root{ --dark:#183a1d; --cream:#e1eedd; --accent:#f0a04b; --muted:#556158; --card:#ffffff; --maxw:1200px; }
+    /* Colours. The second line of each pair is used in dark mode. */
+    :root{ --dark:#183a1d; --cream:#e1eedd; --accent:#f0a04b; --muted:#556158; --card:#ffffff; --text:#0b2316; --ink:11 34 20; --foot:#12291a; --maxw:1200px; color-scheme:light }
+    :root[data-theme="dark"]{ --dark:#cfe6c9; --cream:#0f1a12; --muted:#a9b8aa; --card:#18251b; --text:#e6eee4; --ink:225 238 221; --foot:#0a130d; color-scheme:dark }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth; scroll-padding-top:100px}
-    body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial; margin:0; color:#0b2316; background:var(--cream);}
+    html{scroll-behavior:smooth; scroll-padding-top:var(--head,100px)}
+    body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial; margin:0; color:var(--text); background:var(--cream);}
     [hidden]{display:none !important}
     :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 
     /* HEADER (unchanged look) */
-    header{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.95)); border-bottom:1px solid rgba(11,34,20,0.06); position:sticky; top:0; z-index:40}
+    header{background:var(--card); border-bottom:1px solid rgb(var(--ink) / .06); position:sticky; top:0; z-index:40}
     .container{max-width:var(--maxw); margin:0 auto; padding:16px}
     .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
     .brand{display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit}
@@ -26,36 +33,36 @@
     .brand-name{margin:0; font-size:18px; font-weight:700; color:var(--dark)}
     nav{display:flex; gap:8px; align-items:center}
     nav a{color:var(--dark); text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:600}
-    nav a:hover, nav a[aria-current="page"]{background:rgba(24,58,29,0.06)}
+    nav a:hover, nav a[aria-current="page"]{background:rgb(var(--ink) / .06)}
     .search{display:flex; gap:8px; align-items:center}
-    .search input{padding:8px 10px; border-radius:8px; border:1px solid rgba(11,34,20,0.08); width:220px; font:inherit; font-size:14px}
+    .search input{padding:8px 10px; border-radius:8px; border:1px solid rgb(var(--ink) / .08); width:180px; font:inherit; font-size:14px; background:var(--card); color:var(--text)}
 
     /* TOPIC TILES (same tiles, now with counts + active state) */
     .hero{padding:26px 16px}
     .category-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
-    .cat{background:var(--card); padding:18px; border-radius:8px; box-shadow:0 8px 24px rgba(11,34,20,0.03); display:flex; flex-direction:column; gap:8px; align-items:flex-start; text-align:left; border:2px solid transparent; text-decoration:none; color:inherit}
-    .cat:hover{border-color:rgba(24,58,29,0.15)}
+    .cat{background:var(--card); padding:18px; border-radius:8px; box-shadow:0 8px 24px rgb(var(--ink) / .03); display:flex; flex-direction:column; gap:8px; align-items:flex-start; text-align:left; border:2px solid transparent; text-decoration:none; color:inherit}
+    .cat:hover{border-color:rgb(var(--ink) / .15)}
     .cat[aria-current]{border-color:var(--dark)}
     .cat strong{color:var(--dark); font-size:16px}
     .cat span{color:var(--muted); font-size:13px}
     .cat .count{font-weight:600; color:var(--dark); font-size:12px; background:var(--cream); padding:2px 8px; border-radius:6px}
-    .cat.soon{background:rgba(255,255,255,.55); box-shadow:none}
+    .cat.soon{background:color-mix(in srgb, var(--card) 55%, transparent); box-shadow:none}
     .cat.soon:hover{border-color:transparent}
 
     /* LAYOUT */
     main{max-width:var(--maxw); margin:0 auto; padding:8px 16px}
     .two-col{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px}
-    .card{background:var(--card); padding:16px; border-radius:10px; box-shadow:0 8px 30px rgba(11,34,20,0.03)}
+    .card{background:var(--card); padding:16px; border-radius:10px; box-shadow:0 8px 30px rgb(var(--ink) / .03)}
     .section-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:0 0 12px}
     .section-head h2{margin:0; color:var(--dark)}
     .section-head a{color:var(--dark); font-size:14px; font-weight:600}
 
     /* ARTICLE CARDS (same style) */
     .articles{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
-    .article{background:#fff; border-radius:10px; overflow:hidden; border:1px solid rgba(11,34,20,0.06); display:flex; flex-direction:column}
-    .thumb{position:relative; height:160px; background:var(--dark); display:flex; align-items:flex-end; padding:12px}
+    .article{background:var(--card); border-radius:10px; overflow:hidden; border:1px solid rgb(var(--ink) / .06); display:flex; flex-direction:column}
+    .thumb{position:relative; height:160px; background:#183a1d; display:flex; align-items:flex-end; padding:12px}
     .thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-    .thumb span{position:relative; color:var(--cream); font-weight:700; font-size:18px; background:rgba(24,58,29,.85); padding:4px 10px; border-radius:6px}
+    .thumb span{position:relative; color:#e1eedd; font-weight:700; font-size:18px; background:rgba(24,58,29,.85); padding:4px 10px; border-radius:6px}
     .article-content{padding:12px; display:flex; flex-direction:column; flex:1}
     .article h3{margin:0 0 8px; color:var(--dark)}
     .article p{margin:0; color:var(--muted); font-size:14px}
@@ -64,12 +71,12 @@
     .empty{color:var(--muted); padding:24px 0; text-align:center}
 
     /* SUB-SECTIONS (shown when a topic that has them is selected) */
-    .subnav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding-bottom:14px; border-bottom:1px solid rgba(11,34,20,0.08)}
+    .subnav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding-bottom:14px; border-bottom:1px solid rgb(var(--ink) / .08)}
     .sub{background:var(--cream); color:var(--dark); border:2px solid transparent; padding:6px 12px; border-radius:8px; font:inherit; font-size:14px; font-weight:600; text-decoration:none}
     .sub small{font-weight:400; color:var(--muted); margin-left:4px}
-    .sub:hover{border-color:rgba(24,58,29,0.2)}
+    .sub:hover{border-color:rgb(var(--ink) / .2)}
     .sub[aria-current]{background:var(--dark); color:var(--cream)}
-    .sub[aria-current] small{color:rgba(225,238,221,.75)}
+    .sub[aria-current] small{color:inherit; opacity:.8}
     .sub-desc{margin:-6px 0 16px; color:var(--muted); font-size:14px}
 
     /* ARTICLE PAGE */
@@ -79,26 +86,26 @@
     .article-page{padding:22px}
     .article-page h1{margin:8px 0 6px; color:var(--dark); line-height:1.2}
     .article-page img{max-width:100%; border-radius:8px}
-    .article-body{line-height:1.7; color:#163021; font-size:16px}
+    .article-body{line-height:1.7; color:var(--text); font-size:16px}
     .article-body h2, .article-body h3{color:var(--dark); margin:1.6em 0 .4em}
     .article-body li{margin:.3em 0}
     .article-body a{color:var(--dark); font-weight:600; overflow-wrap:anywhere}
     .article-body details:not(.toc){margin:12px 0; padding:12px 16px; background:var(--cream); border-radius:8px}
     .article-body summary{font-weight:600; color:var(--dark); cursor:pointer}
     .article-body table{width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; line-height:1.5}
-    .article-body th, .article-body td{text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid rgba(11,34,20,0.12)}
+    .article-body th, .article-body td{text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid rgb(var(--ink) / .12)}
     .article-body th{background:var(--cream); color:var(--dark)}
-    .field{padding:14px 0; border-bottom:1px solid rgba(11,34,20,0.1)}
+    .field{padding:14px 0; border-bottom:1px solid rgb(var(--ink) / .1)}
     .field h4{margin:0 0 4px; font-size:18px; color:var(--dark)}
     .field p{margin:0 0 4px}
     .field .more, .refs{font-size:14px}
-    .pager{display:flex; justify-content:space-between; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid rgba(11,34,20,0.08)}
+    .pager{display:flex; justify-content:space-between; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid rgb(var(--ink) / .08)}
     .pager a{color:var(--dark); font-weight:600; text-decoration:none; max-width:48%}
     .pager a:hover{text-decoration:underline}
 
     /* THEORISTS + STUDY TOOLS */
     .people{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
-    .person{border:1px solid rgba(11,34,20,0.1); border-radius:8px; padding:14px; font-size:14px}
+    .person{border:1px solid rgb(var(--ink) / .1); border-radius:8px; padding:14px; font-size:14px}
     .person h2{margin:0; font-size:17px; color:var(--dark)}
     .person p{margin:4px 0 8px; line-height:1.5}
     .person a{color:var(--dark); font-weight:600}
@@ -108,7 +115,7 @@
     .timeline{list-style:none; margin:0; padding:0 0 0 18px; border-left:3px solid var(--accent); line-height:1.6}
     .timeline li{margin:0 0 16px}
     .timeline strong{display:block; color:var(--dark)}
-    .flash{width:100%; min-height:220px; padding:24px; border:2px solid var(--dark); border-radius:10px; background:#fff; color:var(--dark); font:inherit; font-size:20px; font-weight:600; line-height:1.5; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px}
+    .flash{width:100%; min-height:220px; padding:24px; border:2px solid var(--dark); border-radius:10px; background:var(--card); color:var(--dark); font:inherit; font-size:20px; font-weight:600; line-height:1.5; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px}
     .flash small{font-size:13px; font-weight:400; color:var(--muted)}
     .flash.flipped{background:var(--cream); font-weight:400}
     .flash-controls{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px}
@@ -127,8 +134,41 @@
     .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
     .gallery img{width:100%; height:60px; object-fit:cover; border-radius:6px}
 
+    /* MENU */
+    .mainnav{gap:2px; padding:4px; border:1px solid rgb(var(--ink) / .14); border-radius:999px; background:var(--cream)}
+    .mainnav a{padding:8px 14px; border-radius:999px; white-space:nowrap; font-size:15px}
+    .mainnav a:hover, .mainnav a[aria-current="page"]{background:var(--card)}
+    .mainnav a.cta, .mainnav a.cta:hover{background:var(--dark); color:var(--cream)}
+    .mainnav a.cta[aria-current="page"]{box-shadow:0 0 0 2px var(--accent)}
+    .theme-btn{flex:none; width:40px; height:40px; padding:0; display:grid; place-items:center; border:1px solid rgb(var(--ink) / .18); border-radius:50%; background:var(--card); color:var(--dark); cursor:pointer}
+    .theme-btn:hover{border-color:var(--dark)}
+    .theme-btn .sun, [data-theme="dark"] .theme-btn .moon{display:none}
+    [data-theme="dark"] .theme-btn .sun{display:block}
+
+    /* CONTACT */
+    .mail-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px}
+    .copy{border:1px solid currentColor; border-radius:999px; background:none; color:inherit; padding:5px 12px; font:inherit; font-size:13px; font-weight:600; cursor:pointer}
+    .contact-card{padding:18px; margin:18px 0; background:var(--cream); border-radius:10px}
+    .contact-card .mail-row > a{font-size:18px}
+    .contact-form{display:grid; gap:14px; max-width:620px}
+    .contact-form label{display:grid; gap:5px; font-weight:600; color:var(--dark)}
+    .contact-form :is(input,textarea){width:100%; padding:10px 12px; border:1px solid rgb(var(--ink) / .3); border-radius:8px; background:var(--card); color:var(--text); font:inherit}
+    .contact-form textarea{resize:vertical; min-height:130px}
+    .contact-form .btn{justify-self:start; padding:11px 18px}
+
     /* FOOTER */
-    footer{padding:18px 0; margin-top:24px; color:var(--muted); text-align:center}
+    footer{margin-top:40px; background:var(--foot); color:#c3d3c0; border-top:3px solid var(--accent); font-size:15px; line-height:1.6}
+    footer :is(a,h2,.foot-name){color:#f1f7ef}
+    footer a{text-decoration:none} footer a:hover{text-decoration:underline}
+    .foot-grid{display:grid; grid-template-columns:1.5fr .8fr 1.2fr 1.6fr; gap:32px; padding-top:44px; padding-bottom:32px}
+    .foot-name{margin:0; font-size:24px; font-weight:700}
+    .foot-tag{margin:2px 0 12px; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
+    footer h2{margin:4px 0 16px; font-size:17px}
+    footer h2::after{content:''; display:block; width:36px; height:2px; margin-top:8px; background:var(--accent)}
+    footer ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+    footer .mail-row a{overflow-wrap:anywhere}
+    .foot-end{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; border-top:1px solid rgba(225,238,221,.16); font-size:13px}
+    .foot-end p{margin:0}
 
     /* RESPONSIVE */
     @media (max-width:980px){ 
@@ -136,10 +176,15 @@
       .sidebar{display:contents} .sidebar .card{order:2} .sidebar .toc{order:-1}
     }
     @media (min-width:981px){
-      .reading .sidebar{position:sticky; top:100px; max-height:calc(100vh - 120px); overflow-y:auto}
+      .reading .sidebar{position:sticky; top:var(--head,100px); max-height:calc(100vh - var(--head,100px) - 20px); overflow-y:auto}
+    }
+    @media (max-width:1100px){
+      .topbar{flex-wrap:wrap} .brand{margin-right:auto} .mainnav{order:3; width:100%; justify-content:space-between}
+      .foot-grid{grid-template-columns:1fr 1fr}
     }
     @media (max-width:560px){
-      .topbar{flex-wrap:wrap} header nav{order:3; width:100%; gap:2px} header nav a{padding:8px 7px; font-size:15px} .search{flex:1} .search input{width:100%}
+      .foot-grid{grid-template-columns:1fr; gap:28px}
+      header{position:static} .topbar{gap:10px} .brand{flex:1; min-width:0; margin:0} .brand .muted{font-size:12px !important} .search{order:2; flex:1 0 100%} .search input{width:100%; flex:1} .mainnav{padding:3px; gap:0; overflow-x:auto} .mainnav a{padding:7px 8px; font-size:13px}
       .logo{width:44px; height:44px}
       .article-page{padding:16px}
       .article-body table{font-size:14px} .article-body th, .article-body td{padding:7px 5px}
@@ -159,16 +204,21 @@
           <div class="muted" style="font-size:13px">Psychology notes • educational resources</div>
         </div>
       </a>
-      <nav aria-label="Main navigation">
+      <nav class="mainnav" aria-label="Main navigation">
         <a href="#/" data-nav="topics">Topics</a>
         <a href="#/theorists" data-nav="theorists">Theorists</a>
         <a href="#/tools" data-nav="tools">Study Tools</a>
         <a href="#/about" data-nav="about">About</a>
+        <a class="cta" href="#/contact" data-nav="contact" data-contact>Contact</a>
       </nav>
       <form class="search" role="search" id="searchForm">
         <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes" />
         <button class="btn" type="submit">Search</button>
       </form>
+      <button class="theme-btn" id="themeBtn" type="button">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+      </button>
     </div>
   </header>
 
@@ -230,11 +280,40 @@
   </main>
 
   <footer>
-    <div class="container">© <span id="year"></span> Pratika Khatiwada — Educational psychology notes, not a substitute for professional advice.</div>
+    <div class="container foot-grid">
+      <div>
+        <p class="foot-name">Pratika Khatiwada</p>
+        <p class="foot-tag">Psychology notes</p>
+        <p style="margin:0">Clear, student-friendly notes on psychology, with links to the sources so you can read further.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="#/">Topics</a></li>
+          <li><a href="#/theorists">Theorists</a></li>
+          <li><a href="#/tools">Study Tools</a></li>
+          <li><a href="#/about">About</a></li>
+          <li data-contact><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Main topics</h2>
+        <ul id="footTopics"></ul>
+      </div>
+      <div data-contact>
+        <h2>Get in touch</h2>
+        <ul id="footContact"></ul>
+      </div>
+    </div>
+    <div class="container foot-end">
+      <p>© <span id="year"></span> Pratika Khatiwada. Educational notes, not a substitute for professional advice.</p>
+      <p id="updated"></p>
+      <button class="copy" id="toTop" type="button">Back to top ↑</button>
+    </div>
   </footer>
 
   <script>
-    const headerOffset = () => document.querySelector('header').offsetHeight + 14;
+    const headerOffset = () => { const h = document.querySelector('header'); return (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 14; };
     (function(){
   const MS = 1600;   // bigger = slower scrolling
   document.documentElement.style.scrollBehavior = 'auto';
@@ -650,7 +729,7 @@
           <h2>Famous Studies</h2>
           <div class="field"><h4>The Stroop effect (1935)</h4>
             <p><strong>Try it.</strong> Say the <em>color</em> of each word aloud, not the word itself:</p>
-            <p style="font-size:22px; font-weight:700"><span style="color:#1f5fbf">RED</span> &nbsp; <span style="color:#b3261e">GREEN</span> &nbsp; <span style="color:#1e7a34">BLUE</span></p>
+            <p style="font-size:22px; font-weight:700; background:#fff; padding:8px 14px; border-radius:8px; width:fit-content"><span style="color:#1f5fbf">RED</span> &nbsp; <span style="color:#b3261e">GREEN</span> &nbsp; <span style="color:#1e7a34">BLUE</span></p>
             <p>People are usually slower and make more mistakes when the word and its color do not match. Reading is so automatic that it gets in the way [<a href="https://psychclassics.yorku.ca/Stroop/" target="_blank" rel="noopener" aria-label="Reference 10">10</a>].</p></div>
           <div class="field"><h4>The magical number seven (Miller, 1956)</h4>
             <p>George Miller described limits on how much information we can handle at once. His paper is often summed up as “we can hold about seven items, plus or minus two, in short-term memory” [<a href="https://psychclassics.yorku.ca/Miller/" target="_blank" rel="noopener" aria-label="Reference 9">9</a>]. Later researchers have suggested the true limit may be lower.</p></div>
@@ -1400,7 +1479,9 @@
 
     // ABOUT PAGE. Add an email address to show a Contact section.
     const about = {
-      email: '',
+      email: 'pratikakhatiwada421@gmail.com', // shown publicly; leave empty '' to hide every contact section
+      place: '',     // e.g. 'Kathmandu, Nepal'; leave empty to hide
+      timeZone: '',  // e.g. 'Asia/Kathmandu' shows your local time; leave empty to hide
       html: `
         <p>Concise notes, diagrams, and memory aids for psychology students, by Pratika Khatiwada.</p>
         <h2>How to use this site</h2>
@@ -1585,10 +1666,48 @@
     // ---- About ----
     function renderAbout(){
       $('pageView').innerHTML = `<div class="article-body"><h1>About</h1>${about.html}${
-        about.email ? `<h2>Contact</h2><p><a href="mailto:${esc(about.email)}">${esc(about.email)}</a></p>` : ''}</div>`;
+about.email ? `<h2>Contact</h2><p>Questions or corrections? <a href="#/contact">Get in touch</a>.</p>` : ''}</div>`;
     }
 
-    // Routes: #/   #/topic/<slug>[/<subtopic>]   #/note/<id>[/<section>]   #/search/<words>
+    // ---- Contact ----
+    const mailRow = () => `<div class="mail-row"><a href="mailto:${esc(about.email)}">${esc(about.email)}</a><button type="button" class="copy" data-copy aria-live="polite">Copy</button></div>`;
+    function renderContact(){
+      $('pageView').innerHTML = `<div class="article-body"><h1>Contact</h1>
+        <p>Do you have a question, a suggestion or a correction to a note? I would love to hear from you.</p>
+        <div class="contact-card">${mailRow()}</div>
+        <h2>Write a message</h2>
+        <p class="muted">The button opens your own email app with the message filled in. Nothing is sent until you press Send there.</p>
+        <form class="contact-form" id="contactForm">
+          <label>Subject<input name="subject" required maxlength="120" placeholder="A question about a note"></label>
+          <label>Message<textarea name="message" required maxlength="1500" rows="6"></textarea></label>
+          <button class="btn" type="submit">Open in my email app</button>
+          <p class="muted" id="contactStatus" role="status" style="margin:0"></p>
+        </form>
+        <h2>Please note</h2>
+        <p>I cannot give a diagnosis or personal mental health advice by email. If you need support, please contact a qualified professional. In a crisis, call your local emergency services or find a helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p></div>`;
+    }
+    async function copyEmail(btn){
+      let ok = true;
+      try { await navigator.clipboard.writeText(about.email); }
+      catch { // older browsers
+        const t = document.createElement('textarea'); t.value = about.email; document.body.append(t); t.select();
+        ok = document.execCommand('copy'); t.remove(); btn.focus();
+      }
+      btn.textContent = ok ? 'Copied ✓' : 'Could not copy';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    }
+    function renderFooter(){
+      $('footTopics').innerHTML = categories.map(c => `<li>${notesIn(c.slug).length ? `<a href="#/topic/${c.slug}">${esc(c.title)}</a>` : `${esc(c.title)} (coming soon)`}</li>`).join('');
+      if (published[0]) $('updated').textContent = `Last updated ${fmtDate(published[0].date)}`;
+      document.querySelectorAll('[data-contact]').forEach(el => el.hidden = !about.email);
+      $('footContact').innerHTML = `<li>${mailRow()}</li>${about.place ? `<li>${esc(about.place)}</li>` : ''}${about.timeZone ? '<li><span id="clock"></span> local time</li>' : ''}`;
+      if (about.timeZone) {
+        const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', timeZone:about.timeZone});
+        tick(); setInterval(tick, 15000);
+      }
+    }
+
+    // Routes: #/contact   #/   #/topic/<slug>[/<subtopic>]   #/note/<id>[/<section>]   #/search/<words>
     //         #/theorists[/<area>]   #/tools[/glossary|flashcards|timeline]   #/about
     function route(){
       let [, name = '', param = '', sub = ''] = (location.hash || '#/').split('/');
@@ -1596,7 +1715,8 @@
       const note = name === 'note' && published.find(a => a.id === param);
       if ((name === 'note' && !note) || (name === 'topic' && !categories.some(c => c.slug === param))) { location.replace('#/'); return; }
 
-      view = ['topic','note','search','theorists','tools','about'].includes(name) ? name : 'home';
+      view = ['topic','note','search','theorists','tools','about','contact'].includes(name) ? name : 'home';
+      if (view === 'contact' && !about.email) { location.replace('#/about'); return; }
       const listing = ['home','topic','search'].includes(view);
       activeCat = view === 'topic' ? param : null;
       activeSub = activeCat && subOf(activeCat, sub) ? sub : null;
@@ -1622,12 +1742,12 @@
         if (activeCat) document.title = `${catName(activeCat)} — Pratika Khatiwada`;
         renderCategories(); renderList();
       } else {
-        document.title = `${{theorists:'Theorists', tools:'Study Tools', about:'About'}[view]} — Pratika Khatiwada`;
-        ({theorists:renderTheorists, tools:renderTools, about:renderAbout})[view](param);
+        document.title = `${{theorists:'Theorists', tools:'Study Tools', about:'About', contact:'Contact'}[view]} — Pratika Khatiwada`;
+        ({theorists:renderTheorists, tools:renderTools, about:renderAbout, contact:renderContact})[view](param);
       }
       renderMore(note?.id);
 
-      window.scrollTo(0, 0);
+      window.scrollTo({top:0, behavior:'instant'});
       // A section can be given in full or by its number, e.g. #/note/history_mind/5
       if (note && sub) [...$('artBody').querySelectorAll('h2, h3')].find(h => h.id === sub || h.id.startsWith(sub + '-'))?.scrollIntoView();
     }
@@ -1661,9 +1781,32 @@
       if (l && !e.defaultPrevented && l.getAttribute('href') === (location.hash || '#/')) route();
     });
     window.addEventListener('hashchange', route);
+    document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copyEmail(b); });
+    $('pageView').addEventListener('submit', e => {
+      if (e.target.id !== 'contactForm') return;
+      e.preventDefault();
+      const f = new FormData(e.target);
+      location.href = `mailto:${about.email}?subject=${encodeURIComponent(f.get('subject'))}&body=${encodeURIComponent(f.get('message'))}`;
+      $('contactStatus').textContent = 'Your email app should open now. If it does not, copy the address above and write from your usual email.';
+    });
+    $('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
+
+    // Light / dark button
+    const root = document.documentElement;
+    const labelTheme = () => $('themeBtn').setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    $('themeBtn').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      labelTheme();
+    });
+    labelTheme();
 
     $('year').textContent = new Date().getFullYear();
     renderGallery();
+    renderFooter();
+    // Keep page jumps and the side list clear of the header, whatever its height.
+    const setHead = () => root.style.setProperty('--head', headerOffset() + 'px');
+    setHead(); window.addEventListener('resize', setHead);
     route();
   </script>
 </body>
